@@ -1,0 +1,762 @@
+{
+  "experiment": "Step 4: Normal augmentation on the 107-recording expanded heart-source dataset",
+  "samples": {
+    "total": 107,
+    "normal": 12,
+    "abnormal": 95,
+    "rawCandidateFiles": 195,
+    "exactDuplicateFilesRemoved": 88,
+    "uniqueBySource": {
+      "standalone_HS": 50,
+      "Mix_H_component": 57
+    }
+  },
+  "evaluation": "20 repeats of stratified 5-fold cross-validation; identical splits per feature set and model; fold-wise standardization; no synthetic data in this comparison.",
+  "methods": "Exploratory conventional signal augmentation; not a generative AI model. Exploratory fold-local feature-space interpolation; creates synthetic features, not audio.",
+  "comparisonAgainstNoAugmentation": {
+    "waveform_perturbation :: whole_recording :: Logistic regression": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6803738317757009,
+          "sd": 0.03371038053690334
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.733157894736842,
+          "sd": 0.04337086833855529
+        },
+        "specificityNormal": {
+          "mean": 0.2625,
+          "sd": 0.09078523593805045
+        },
+        "balancedAccuracy": {
+          "mean": 0.49782894736842104,
+          "sd": 0.03742705913685059
+        },
+        "macroF1": {
+          "mean": 0.47774671010514097,
+          "sd": 0.02296467427063425
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13692310576489167,
+          "sd": 0.013653807435204815
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.5976635514018691,
+          "sd": 0.026516375624506743
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.611578947368421,
+          "sd": 0.028553094319494723
+        },
+        "specificityNormal": {
+          "mean": 0.48749999999999993,
+          "sd": 0.11870093630928846
+        },
+        "balancedAccuracy": {
+          "mean": 0.5495394736842105,
+          "sd": 0.05859292398091041
+        },
+        "macroF1": {
+          "mean": 0.4709464534534347,
+          "sd": 0.029369867113406622
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13765033820359487,
+          "sd": 0.013125627405014169
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.08271028037383177,
+        "sensitivityAbnormal": 0.12157894736842101,
+        "specificityNormal": -0.22499999999999992,
+        "balancedAccuracy": -0.051710526315789485,
+        "macroF1": 0.006800256651706249,
+        "averagePrecisionNormal": -0.000727232438703207
+      }
+    },
+    "waveform_perturbation :: whole_recording :: RBF SVM": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6242990654205606,
+          "sd": 0.04119744361502299
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6736842105263159,
+          "sd": 0.053237509289906816
+        },
+        "specificityNormal": {
+          "mean": 0.2333333333333333,
+          "sd": 0.0792877651822924
+        },
+        "balancedAccuracy": {
+          "mean": 0.4535087719298245,
+          "sd": 0.027084419756079565
+        },
+        "macroF1": {
+          "mean": 0.43995050267810465,
+          "sd": 0.01845565800992719
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13105039852040942,
+          "sd": 0.030948495127074014
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.5495327102803738,
+          "sd": 0.02418148554884964
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.5457894736842104,
+          "sd": 0.0294330943300706
+        },
+        "specificityNormal": {
+          "mean": 0.5791666666666665,
+          "sd": 0.095494251380822
+        },
+        "balancedAccuracy": {
+          "mean": 0.5624780701754386,
+          "sd": 0.04429412572377958
+        },
+        "macroF1": {
+          "mean": 0.4527053437562082,
+          "sd": 0.02032388107696948
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.14024761723202683,
+          "sd": 0.02567056844372057
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.07476635514018681,
+        "sensitivityAbnormal": 0.1278947368421055,
+        "specificityNormal": -0.3458333333333332,
+        "balancedAccuracy": -0.10896929824561413,
+        "macroF1": -0.01275484107810354,
+        "averagePrecisionNormal": -0.009197218711617411
+      }
+    },
+    "waveform_perturbation :: whole_recording :: Random forest": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.7733644859813082,
+          "sd": 0.017906533840892667
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.868421052631579,
+          "sd": 0.02005968641576917
+        },
+        "specificityNormal": {
+          "mean": 0.020833333333333332,
+          "sd": 0.045843300351681736
+        },
+        "balancedAccuracy": {
+          "mean": 0.44462719298245607,
+          "sd": 0.023838828346273693
+        },
+        "macroF1": {
+          "mean": 0.4454372929294269,
+          "sd": 0.021975458540626082
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.12386389989404208,
+          "sd": 0.0109464610026431
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.7345794392523365,
+          "sd": 0.031423645039087324
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.8078947368421053,
+          "sd": 0.03676287483755345
+        },
+        "specificityNormal": {
+          "mean": 0.15416666666666665,
+          "sd": 0.07292449832628504
+        },
+        "balancedAccuracy": {
+          "mean": 0.48103070175438595,
+          "sd": 0.036108163182489314
+        },
+        "macroF1": {
+          "mean": 0.4788116429529416,
+          "sd": 0.02872022350794418
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.1538255656420076,
+          "sd": 0.025449929840420434
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.03878504672897176,
+        "sensitivityAbnormal": 0.06052631578947365,
+        "specificityNormal": -0.1333333333333333,
+        "balancedAccuracy": -0.03640350877192988,
+        "macroF1": -0.03337435002351469,
+        "averagePrecisionNormal": -0.029961665747965535
+      }
+    },
+    "waveform_perturbation :: fixed_alternation :: Logistic regression": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6691588785046729,
+          "sd": 0.02898861841339796
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.7226315789473683,
+          "sd": 0.031351907754434055
+        },
+        "specificityNormal": {
+          "mean": 0.24583333333333335,
+          "sd": 0.07870943678236107
+        },
+        "balancedAccuracy": {
+          "mean": 0.48423245614035093,
+          "sd": 0.04199245116335448
+        },
+        "macroF1": {
+          "mean": 0.46864513605078495,
+          "sd": 0.027410966786321496
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.1362442795154475,
+          "sd": 0.014238380406794936
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.6233644859813083,
+          "sd": 0.0274742596454497
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6573684210526316,
+          "sd": 0.03025382247919612
+        },
+        "specificityNormal": {
+          "mean": 0.35416666666666663,
+          "sd": 0.11746282228808845
+        },
+        "balancedAccuracy": {
+          "mean": 0.5057675438596492,
+          "sd": 0.05767296337406529
+        },
+        "macroF1": {
+          "mean": 0.4642493406372618,
+          "sd": 0.0305220858831014
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13190638591030823,
+          "sd": 0.014370187472455425
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.04579439252336459,
+        "sensitivityAbnormal": 0.06526315789473669,
+        "specificityNormal": -0.10833333333333328,
+        "balancedAccuracy": -0.02153508771929824,
+        "macroF1": 0.00439579541352314,
+        "averagePrecisionNormal": 0.004337893605139254
+      }
+    },
+    "waveform_perturbation :: fixed_alternation :: RBF SVM": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6976635514018691,
+          "sd": 0.03241380645949976
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.7589473684210526,
+          "sd": 0.03892415269747322
+        },
+        "specificityNormal": {
+          "mean": 0.21249999999999997,
+          "sd": 0.11302266501466661
+        },
+        "balancedAccuracy": {
+          "mean": 0.4857236842105263,
+          "sd": 0.05299265856500721
+        },
+        "macroF1": {
+          "mean": 0.47476491822875416,
+          "sd": 0.03400207903869223
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.11862029004482781,
+          "sd": 0.01790467895754808
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.5649532710280373,
+          "sd": 0.02753693388014171
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.5742105263157895,
+          "sd": 0.028872984258696156
+        },
+        "specificityNormal": {
+          "mean": 0.4916666666666666,
+          "sd": 0.11438879019220996
+        },
+        "balancedAccuracy": {
+          "mean": 0.5329385964912279,
+          "sd": 0.05762231648429917
+        },
+        "macroF1": {
+          "mean": 0.4510463444488698,
+          "sd": 0.02841279788264504
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.12749111369871616,
+          "sd": 0.016698095598206206
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.1327102803738318,
+        "sensitivityAbnormal": 0.1847368421052631,
+        "specificityNormal": -0.2791666666666666,
+        "balancedAccuracy": -0.04721491228070157,
+        "macroF1": 0.023718573779884344,
+        "averagePrecisionNormal": -0.008870823653888346
+      }
+    },
+    "waveform_perturbation :: fixed_alternation :: Random forest": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.8177570093457944,
+          "sd": 0.022589203154363083
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.9189473684210527,
+          "sd": 0.02417316158011896
+        },
+        "specificityNormal": {
+          "mean": 0.016666666666666666,
+          "sd": 0.034199278402838464
+        },
+        "balancedAccuracy": {
+          "mean": 0.46780701754385967,
+          "sd": 0.02293910186251769
+        },
+        "macroF1": {
+          "mean": 0.45992261568291265,
+          "sd": 0.024559275989300588
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.1076105699636567,
+          "sd": 0.011991365284665887
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.8051401869158878,
+          "sd": 0.022947584017276874
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.8926315789473683,
+          "sd": 0.02331350388677431
+        },
+        "specificityNormal": {
+          "mean": 0.11250000000000002,
+          "sd": 0.07292449832628506
+        },
+        "balancedAccuracy": {
+          "mean": 0.5025657894736841,
+          "sd": 0.03929199877594315
+        },
+        "macroF1": {
+          "mean": 0.5019801834780889,
+          "sd": 0.0396243652357742
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.14839188514227447,
+          "sd": 0.021282566186867906
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.012616822429906582,
+        "sensitivityAbnormal": 0.026315789473684403,
+        "specificityNormal": -0.09583333333333335,
+        "balancedAccuracy": -0.03475877192982446,
+        "macroF1": -0.042057567795176276,
+        "averagePrecisionNormal": -0.04078131517861777
+      }
+    },
+    "feature_SMOTE :: whole_recording :: Logistic regression": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.608411214953271,
+          "sd": 0.028428166946703314
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6310526315789474,
+          "sd": 0.028670293200505386
+        },
+        "specificityNormal": {
+          "mean": 0.4291666666666667,
+          "sd": 0.11870093630928846
+        },
+        "balancedAccuracy": {
+          "mean": 0.530109649122807,
+          "sd": 0.060706416879898896
+        },
+        "macroF1": {
+          "mean": 0.46859290331157577,
+          "sd": 0.03242023087849376
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13609103539486334,
+          "sd": 0.012417459060840418
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.5976635514018691,
+          "sd": 0.026516375624506743
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.611578947368421,
+          "sd": 0.028553094319494723
+        },
+        "specificityNormal": {
+          "mean": 0.48749999999999993,
+          "sd": 0.11870093630928846
+        },
+        "balancedAccuracy": {
+          "mean": 0.5495394736842105,
+          "sd": 0.05859292398091041
+        },
+        "macroF1": {
+          "mean": 0.4709464534534347,
+          "sd": 0.029369867113406622
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13765033820359487,
+          "sd": 0.013125627405014169
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.010747663551401887,
+        "sensitivityAbnormal": 0.01947368421052642,
+        "specificityNormal": -0.05833333333333324,
+        "balancedAccuracy": -0.01942982456140352,
+        "macroF1": -0.002353550141858951,
+        "averagePrecisionNormal": -0.0015593028087315386
+      }
+    },
+    "feature_SMOTE :: whole_recording :: RBF SVM": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6219626168224298,
+          "sd": 0.026342438846533846
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6552631578947368,
+          "sd": 0.028136463742322357
+        },
+        "specificityNormal": {
+          "mean": 0.3583333333333333,
+          "sd": 0.09007793896243019
+        },
+        "balancedAccuracy": {
+          "mean": 0.5067982456140351,
+          "sd": 0.04632094374493247
+        },
+        "macroF1": {
+          "mean": 0.46467793239369837,
+          "sd": 0.025784111137869596
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.14973770762967104,
+          "sd": 0.025398172987846496
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.5495327102803738,
+          "sd": 0.02418148554884964
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.5457894736842104,
+          "sd": 0.0294330943300706
+        },
+        "specificityNormal": {
+          "mean": 0.5791666666666665,
+          "sd": 0.095494251380822
+        },
+        "balancedAccuracy": {
+          "mean": 0.5624780701754386,
+          "sd": 0.04429412572377958
+        },
+        "macroF1": {
+          "mean": 0.4527053437562082,
+          "sd": 0.02032388107696948
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.14024761723202683,
+          "sd": 0.02567056844372057
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.07242990654205606,
+        "sensitivityAbnormal": 0.10947368421052639,
+        "specificityNormal": -0.22083333333333321,
+        "balancedAccuracy": -0.055679824561403524,
+        "macroF1": 0.011972588637490178,
+        "averagePrecisionNormal": 0.009490090397644202
+      }
+    },
+    "feature_SMOTE :: whole_recording :: Random forest": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.7116822429906542,
+          "sd": 0.025237288181353845
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.7689473684210525,
+          "sd": 0.02966990480609601
+        },
+        "specificityNormal": {
+          "mean": 0.25833333333333336,
+          "sd": 0.07102013551889919
+        },
+        "balancedAccuracy": {
+          "mean": 0.513640350877193,
+          "sd": 0.034331326604029926
+        },
+        "macroF1": {
+          "mean": 0.4959537486010489,
+          "sd": 0.02427307741610004
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.15830726996863592,
+          "sd": 0.0254870412543665
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.7345794392523365,
+          "sd": 0.031423645039087324
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.8078947368421053,
+          "sd": 0.03676287483755345
+        },
+        "specificityNormal": {
+          "mean": 0.15416666666666665,
+          "sd": 0.07292449832628504
+        },
+        "balancedAccuracy": {
+          "mean": 0.48103070175438595,
+          "sd": 0.036108163182489314
+        },
+        "macroF1": {
+          "mean": 0.4788116429529416,
+          "sd": 0.02872022350794418
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.1538255656420076,
+          "sd": 0.025449929840420434
+        }
+      },
+      "deltaMean": {
+        "accuracy": -0.022897196261682295,
+        "sensitivityAbnormal": -0.03894736842105284,
+        "specificityNormal": 0.10416666666666671,
+        "balancedAccuracy": 0.032609649122807005,
+        "macroF1": 0.01714210564810731,
+        "averagePrecisionNormal": 0.004481704326628311
+      }
+    },
+    "feature_SMOTE :: fixed_alternation :: Logistic regression": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6317757009345792,
+          "sd": 0.03068346473525695
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6631578947368421,
+          "sd": 0.02710721290354586
+        },
+        "specificityNormal": {
+          "mean": 0.3833333333333333,
+          "sd": 0.10610047097690221
+        },
+        "balancedAccuracy": {
+          "mean": 0.5232456140350876,
+          "sd": 0.05959902980526
+        },
+        "macroF1": {
+          "mean": 0.4754788396938392,
+          "sd": 0.035803130900087576
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.1301951297789697,
+          "sd": 0.01697993600620075
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.6233644859813083,
+          "sd": 0.0274742596454497
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6573684210526316,
+          "sd": 0.03025382247919612
+        },
+        "specificityNormal": {
+          "mean": 0.35416666666666663,
+          "sd": 0.11746282228808845
+        },
+        "balancedAccuracy": {
+          "mean": 0.5057675438596492,
+          "sd": 0.05767296337406529
+        },
+        "macroF1": {
+          "mean": 0.4642493406372618,
+          "sd": 0.0305220858831014
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13190638591030823,
+          "sd": 0.014370187472455425
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.008411214953270907,
+        "sensitivityAbnormal": 0.0057894736842104555,
+        "specificityNormal": 0.029166666666666674,
+        "balancedAccuracy": 0.017478070175438454,
+        "macroF1": 0.011229499056577386,
+        "averagePrecisionNormal": -0.0017112561313385455
+      }
+    },
+    "feature_SMOTE :: fixed_alternation :: RBF SVM": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.6242990654205608,
+          "sd": 0.021991117131857186
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.6494736842105263,
+          "sd": 0.022420909575187695
+        },
+        "specificityNormal": {
+          "mean": 0.425,
+          "sd": 0.08926273722729965
+        },
+        "balancedAccuracy": {
+          "mean": 0.5372368421052631,
+          "sd": 0.04566525730439301
+        },
+        "macroF1": {
+          "mean": 0.4780149934540975,
+          "sd": 0.0245391576275815
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.13158434021595622,
+          "sd": 0.013128958878372073
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.5649532710280373,
+          "sd": 0.02753693388014171
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.5742105263157895,
+          "sd": 0.028872984258696156
+        },
+        "specificityNormal": {
+          "mean": 0.4916666666666666,
+          "sd": 0.11438879019220996
+        },
+        "balancedAccuracy": {
+          "mean": 0.5329385964912279,
+          "sd": 0.05762231648429917
+        },
+        "macroF1": {
+          "mean": 0.4510463444488698,
+          "sd": 0.02841279788264504
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.12749111369871616,
+          "sd": 0.016698095598206206
+        }
+      },
+      "deltaMean": {
+        "accuracy": 0.05934579439252352,
+        "sensitivityAbnormal": 0.07526315789473681,
+        "specificityNormal": -0.0666666666666666,
+        "balancedAccuracy": 0.004298245614035245,
+        "macroF1": 0.026968649005227663,
+        "averagePrecisionNormal": 0.004093226517240062
+      }
+    },
+    "feature_SMOTE :: fixed_alternation :: Random forest": {
+      "augmented": {
+        "accuracy": {
+          "mean": 0.7467289719626171,
+          "sd": 0.03637347688958263
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.8221052631578949,
+          "sd": 0.038924152697473215
+        },
+        "specificityNormal": {
+          "mean": 0.15000000000000002,
+          "sd": 0.06398099132915955
+        },
+        "balancedAccuracy": {
+          "mean": 0.4860526315789473,
+          "sd": 0.039950845370831205
+        },
+        "macroF1": {
+          "mean": 0.48500430109936915,
+          "sd": 0.032171066186684416
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.14597460813676816,
+          "sd": 0.022633420508412282
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.8051401869158878,
+          "sd": 0.022947584017276874
+        },
+        "sensitivityAbnormal": {
+          "mean": 0.8926315789473683,
+          "sd": 0.02331350388677431
+        },
+        "specificityNormal": {
+          "mean": 0.11250000000000002,
+          "sd": 0.07292449832628506
+        },
+        "balancedAccuracy": {
+          "mean": 0.5025657894736841,
+          "sd": 0.03929199877594315
+        },
+        "macroF1": {
+          "mean": 0.5019801834780889,
+          "sd": 0.0396243652357742
+        },
+        "averagePrecisionNormal": {
+          "mean": 0.14839188514227447,
+          "sd": 0.021282566186867906
+        }
+      },
+      "deltaMean": {
+        "accuracy": -0.05841121495327073,
+        "sensitivityAbnormal": -0.07052631578947344,
+        "specificityNormal": 0.037500000000000006,
+        "balancedAccuracy": -0.01651315789473684,
+        "macroF1": -0.016975882378719775,
+        "averagePrecisionNormal": -0.002417277005506313
+      }
+    }
+  }
+}

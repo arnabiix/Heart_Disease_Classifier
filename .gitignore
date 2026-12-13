@@ -1,0 +1,13 @@
+# Local report rendering and temporary build artefacts
+/.report_build_tmp/
+
+# Installed Octave distribution (about 3 GB); install locally as needed
+/06_Octave_Toolchain/
+
+# Older submissions kept locally for reference
+/99_Old_Submissions_Archive/
+
+# macOS archive metadata
+**/__MACOSX/
+**/.DS_Store
+**/._*
