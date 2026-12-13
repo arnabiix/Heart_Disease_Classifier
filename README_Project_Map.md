@@ -1,20 +1,25 @@
 # Project Folder Map
 
-- `01_Project_References` - PS36 problem statement and literature synthesis.
-- `02_Dataset` - HLS-CMDS source dataset and metadata.
-- `03_Experiments/Scripts` - Steps 1-4 experiment scripts.
-- `03_Experiments/Results` - Steps 1-4 result summaries and prediction files.
-- `03_Experiments/Logs` - experiment run logs.
-- `04_S1_S2_Segmentation/Scripts` - Step 5 Springer/Octave extraction script.
-- `04_S1_S2_Segmentation/Results` - event CSV, run summary, manifest, and Step 5 notes.
-- `04_S1_S2_Segmentation/Segments` - candidate WAV clips grouped by inherited recording label and event type.
-- `04_S1_S2_Segmentation/Software` - bundled Springer code and runtime helpers.
-- `05_Final_Report` - current filled report document.
-- `06_Octave_Toolchain` - Octave runtime folder and archive.
-- `99_Old_Submissions_Archive` - prior report and presentation files retained for reference.
+This map describes the folders tracked in this GitHub repository.
 
-See [README.md](README.md) for a repository overview and [PROJECT_WORK_REFERENCE.md](PROJECT_WORK_REFERENCE.md) for detailed experiment notes and report-writing reference.
+- `01_Project_References/` - PS36 problem statement and literature synthesis PDFs.
+- `02_Dataset/HLS-CMDS/` - HLS-CMDS heart, lung, and mixed-sound recordings with dataset notes.
+- `03_Experiments/Scripts/` - scripts for Steps 1-4.
+- `03_Experiments/Results/` - experiment summaries, prediction files, and result tables for Steps 1-4.
+- `03_Experiments/Logs/` - experiment run logs.
+- `04_S1_S2_Segmentation/Scripts/` - Step 5 segmentation run script.
+- `04_S1_S2_Segmentation/Results/` - S1/S2 event tables, run notes, and manifests.
+- `04_S1_S2_Segmentation/Segments/` - extracted candidate WAV clips grouped by inherited recording label and event type.
+- `04_S1_S2_Segmentation/Software/` - Springer segmentation code and runtime helpers used for Step 5.
+- `05_Final_Report/` - current project report and its `Report_Figures/` images.
 
-## Important note
+At the repository root:
 
-The Step 5 clips are model-generated S1/S2 candidates. HLS-CMDS has no S1/S2 ground-truth annotations in this project, so the candidates are not expert-verified segment labels.
+- `README.md` - short project overview and status.
+- `PROJECT_WORK_REFERENCE.md` - detailed work record and report-writing reference.
+- `README_Project_Map.md` - this folder guide.
+- `.gitignore` - excludes local temporary build files, the installed Octave distribution, old submissions, and macOS metadata.
+
+The installed Octave toolchain, temporary report-rendering/build files, and old submission archive remain on the local computer and are not tracked in this repository.
+
+The Step 5 clips are algorithm-generated S1/S2 candidates. The project does not have expert-verified S1/S2 ground-truth annotations for HLS-CMDS, so these clips must not be presented as confirmed event labels.
