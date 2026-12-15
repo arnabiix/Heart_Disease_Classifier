@@ -4,6 +4,10 @@ This repository contains the working code, data, experiment outputs, and detaile
 
 > **Research status:** These results are exploratory. They do not establish a clinical diagnostic system or performance on a patient population. The recording sets are small and imbalanced, and the S1/S2 clips produced here are model-assigned candidates rather than expert-verified annotations.
 
+## Detailed exam notes
+
+See [PROJECT_EXAM_NOTES.md](PROJECT_EXAM_NOTES.md) for detailed study notes covering why each experiment was run, how it was implemented, the results, S1/S2 basics, limitations, likely viva questions, and the next S1/S2 classification plan.
+
 ## Project stages and work completed
 
 ### Stage 1 - Baseline on the initial 50 recordings
@@ -105,11 +109,16 @@ Metrics are shown as percentages:
 
 Repeated cross-validation reuses the same small recordings; repeats are not independent external tests. Variation across folds does not estimate performance across new patients. Because most recordings are Abnormal, accuracy should always be interpreted together with Normal specificity, balanced accuracy, and macro-F1.
 
+## Project references
+
+The problem statement and literature synthesis are in `01_Project_References/`. Read them for the project scope and paper context.
+
 ## Project structure
 
+- `01_Project_References/` - PS36 problem statement and literature synthesis.
 - `02_Dataset/HLS-CMDS/` - dataset audio and metadata.
 - `03_Experiments/Scripts/` - JavaScript scripts for Steps 1-4.
-- `03_Experiments/Results/` - result JSON files, prediction CSVs, and the unique recording manifest.
+- `03_Experiments/Results/` - result JSON files and prediction CSVs.
 - `03_Experiments/Logs/` - saved experiment logs.
 - `04_S1_S2_Segmentation/Scripts/` - Step 5 extraction script.
 - `04_S1_S2_Segmentation/Results/` - segmentation CSV, JSON summary, and unique-recording manifest.
@@ -123,7 +132,7 @@ Run scripts from the repository root because paths are relative to the root fold
 - Steps 1-4: scripts are under `03_Experiments/Scripts/`; they read audio and metadata under `02_Dataset/HLS-CMDS/` and write outputs under `03_Experiments/Results/`.
 - Step 5: run `04_S1_S2_Segmentation/Scripts/step5_run_springer_hls.m` with the bundled Octave/Springer software available. It reads the manifest in `04_S1_S2_Segmentation/Results/`, accesses the dataset under `02_Dataset/HLS-CMDS/`, and writes candidate clips and result files under `04_S1_S2_Segmentation/`.
 
-The Octave distribution itself is not stored in the repository; install a compatible Octave environment separately. The scripts are included, but no experiment was re-run when this README was updated.
+Detailed revision notes are in `PROJECT_EXAM_NOTES.md`. The Octave distribution itself is not stored in the repository; install a compatible Octave environment separately. The scripts are included, but no experiment was re-run when this README was updated.
 
 ## Limitations and next steps
 
