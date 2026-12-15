@@ -12,6 +12,7 @@ This map describes the folders tracked in this GitHub repository.
 - `04_S1_S2_Segmentation/Segments/` - extracted candidate WAV clips grouped by inherited recording label and event type.
 - `04_S1_S2_Segmentation/Software/` - Springer segmentation code and runtime helpers used for Step 5.
 - `05_Final_Report/` - current project report and its `Report_Figures/` images.
+- `06_Presentation/` - `PS36_Heart_Sound_Project_Presentation_Lit_Gaps_Plan.pptx` is the updated 29-slide deck; PNG illustrations show the S1/S2 cycle and current experimental plan.
 
 At the repository root:
 
